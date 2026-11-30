@@ -1,6 +1,7 @@
 """Read-only BSC snapshot. No signing, no private keys; source probes are not an ABI audit."""
 import datetime as dt,json,pathlib,urllib.request,concurrent.futures,decimal
 from Crypto.Hash import keccak
+from oci_alerts import evaluate_alerts
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 DEST=ROOT/'data'/'wfi-oci.json'
 PREV='https://danbisori.github.io/onchain-finance-intelligence/data/wfi-oci.json'
@@ -100,7 +101,10 @@ def main():
             critical=['token.totalSupply()','token.balanceOf(distributor)','token.owner()','distributor.owner()','distributor.totalUnlockedMiningRewards()','distributor.totalMiningDistributed()']
             attempt.update(status='matched' if len(vals)>=2 and all(fields[k]['status']=='matched' for k in critical) else 'partial',message='Same-block reads; field-level status distinguishes unavailable/conflict/single/matched',block=block,providers=len(vals))
             attempt['balance']=fields['token.balanceOf(distributor)'].get('units');attempt['paid']=fields['distributor.totalMiningDistributed()'].get('units')
-    result={'schema':'OFI-OCI-v0.1','chainId':56,'token':TOKEN,'distributor':DIST,'latestAttempt':attempt,'latestObservation':obs or previous,'history':(history+[attempt])[-120:]}
+    alerts=evaluate_alerts(attempt,obs,previous)
+    attempt['alertCount']=len(alerts)
+    if obs:obs['alerts']=alerts
+    result={'latestAlerts':alerts,'schema':'OFI-OCI-v0.1','chainId':56,'token':TOKEN,'distributor':DIST,'latestAttempt':attempt,'latestObservation':obs or previous,'history':(history+[attempt])[-120:]}
     DEST.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
-    print('OCI attempt:',attempt['status'],'block:',attempt.get('block'),'providers:',attempt.get('providers'))
+    print('OCI attempt:',attempt['status'],'block:',attempt.get('block'),'providers:',attempt.get('providers'),'alerts:',len(alerts))
 if __name__=='__main__':main()
