@@ -1,0 +1,36 @@
+name: Collect official sources and deploy research site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 22 * * *' # 07:17 KST; scheduling can be delayed
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/collect.py
+      - uses: actions/configure-pages@v5
+      - run: |
+          mkdir -p public/data
+          cp index.html terminal.html public/
+          cp data/*.json public/data/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
