@@ -40,3 +40,9 @@ https://api-docs.defillama.com/ · https://www.bis.org/rss · https://www.sec.go
 - trust.html: KDARI 2026-11-02 표준 보고서의 8기둥·가중치·0~3 척도·Tier 구간·확인된 Red Flag 우선 적용. 프로젝트별 로컬 저장, 비교, JSON, 텍스트 보고서 및 인쇄/PDF. 기존 210점 Tyler 원전과 별개. 로그인/서버 저장 없음.
 - ai-desk.html: 공식 RSS 자료 선택 및 검증 프롬프트 복사. ai-drafts.yml은 명시적 opt-in (Variables OFI_AI_ENABLED=true, OFI_AI_MODEL, Secret OPENAI_API_KEY) 필요. 비용 발생 가능, 기본 비활성. 공개 자료만 처리, RSS 전문 아님, 미승인 초안은 홈페이지 게시하지 않음. 공개 저장소 Actions 결과물에 기밀정보 금지.
 - scripts/build_public.py: 편집 승인 기사별 독립 HTML, canonical, Article JSON-LD, OG PNG 추상 일러스트, sitemap.xml 생성. 검색엔진 등록·순위 보장 아님. Google Search Console/Naver Search Advisor는 별도 소유권 확인 필요. 프로젝트 하위 경로는 도메인 루트 robots.txt를 제어하지 않음.
+
+
+## 크립토 신뢰도 현미경 (척도 초안 v0.1)
+- trust.html: 김주상 교수 제공 8개 기둥 32문항, 각 0/2/3/5점, 160점 원점수, 100점 환산, 85/70/55 경계. 하드 폴 5개 중 근거 확인된 조건이 있으면 최종 4티어(원점수/환산 보존). 미확인 0점; 미조사와 구분. 양수 점수는 근거+HTTPS URL 필요, 미확인 하드 폴은 잠정 판정. 기준에 명시되지 않은 1/4점은 미사용.
+- 검토자가 실제 출처를 확인 후 승인. JSON 가져오기/내보내기, 로컬 저장·비교, Markdown 및 브라우저 PDF. 정적 사이트 자체는 웹 검색하지 않음. ChatGPT 검색 요청 복사 또는 선택적 수동 GitHub Actions workflow (OFI_TRUST_ENABLED=true, OFI_AI_MODEL, OPENAI_API_KEY). API 유료·기본 비활성, 공개 프로젝트만 조사. 미승인 결과는 artifact로만 제공하며 자동 발행 금지. 검색 출처 정확성은 별도 원문 검토 필요.
+- 기존 100점 가중 모형은 trust-legacy.html에 보존하며 이전 로컬 저장 키 유지. 서로 다른 척도 간 비교 금지. 원형 David Horsager, Trust Edge. 사용자 제공 척도 초안의 검증되지 않은 투자 성과 예측을 주장하지 않음.

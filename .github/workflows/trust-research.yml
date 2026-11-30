@@ -1,0 +1,46 @@
+name: Crypto trust microscope - optional web research
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Public project name only'
+        required: true
+        type: string
+      symbol:
+        description: 'Token symbol'
+        required: false
+        type: string
+      chain:
+        description: 'Public chain and contract address'
+        required: false
+        type: string
+      website:
+        description: 'Official public website'
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  research:
+    if: ${{ vars.OFI_TRUST_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/trust_research.py
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OFI_AI_MODEL: ${{ vars.OFI_AI_MODEL }}
+          OFI_TRUST_ENABLED: ${{ vars.OFI_TRUST_ENABLED }}
+          PROJECT_NAME: ${{ inputs.project }}
+          SYMBOL: ${{ inputs.symbol }}
+          CHAIN: ${{ inputs.chain }}
+          WEBSITE: ${{ inputs.website }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unreviewed-crypto-trust-draft
+          path: trust_output/
+          retention-days: 3
