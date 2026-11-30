@@ -1,2 +1,28 @@
-# onchain-finance-intelligence
-Onchain Banking &amp; Future Finance Research Platform
+# Onchain Finance Intelligence — V0.2
+한국디지털자산연구소 독립 공개 리서치 플랫폼 프로토타입. 기존 웹사이트는 변경하지 않습니다.
+
+## 미리보기
+index.html을 브라우저에서 열 수 있습니다. 브라우저의 파일 접근·CORS 정책에 따라 실제 API 요청은 제한될 수 있습니다. 로컬 HTTP 테스트: `python -m http.server 8000` 후 http://localhost:8000 접속.
+
+## GitHub Pages 배포
+1. GitHub에서 새 공개 저장소 `onchain-finance-intelligence`를 생성합니다. 기존 저장소와 분리합니다.
+2. 이 ZIP을 해제해 숨김 폴더 `.github`를 포함한 모든 파일을 main 브랜치에 업로드합니다. Git CLI를 쓰면 숨김 폴더도 포함됩니다.
+3. Settings > Pages > Build and deployment > Source를 GitHub Actions로 선택합니다.
+4. Actions > Collect official sources and deploy research site > Run workflow 실행. 완료 후 Pages에서 실제 주소 확인.
+5. 매일 07:17 KST 수집 및 재배포가 예약됩니다(실행 시각 지연 가능). GitHub Actions 권한과 일정 활성화 여부를 확인하세요. 공개 저장소 일정은 장기 비활동 시 비활성화될 수 있습니다.
+
+## 운영
+- 공개 무료 DefiLlama API 4종 호출; 가격, TVL, USD 연동 스테이블코인 유통량, 체인별 TVL. 시장의 관측 일시와 수집 시각은 구분합니다. 공급원 이용조건과 재배포 조건은 정식 공개 전에 확인합니다.
+- BIS, ECB, SEC 공식 RSS에서 키워드 관련 제목과 원문 링크만 수집합니다. 자동 수집은 사실 검증 또는 AI 작성 기사가 아닙니다. 일부 공급원 접근 제한/형식 변경/키워드 누락 가능.
+- data/articles.json에 편집 검토를 마친 원고만 추가합니다. 형식: {"items":[{"category":"온체인뱅킹","title":"제목","summary":"요약","body":"출처 근거 및 분석","url":"https://공식-원문-주소","status":"approved"}]}. 저장소 main 브랜치 반영 후 자동 배포. 실제 원고의 검증은 편집 책임자가 수행합니다.
+- 최초 화면의 8개 글은 기획 의제이며 보도기사/검증 완료 보고서가 아닙니다. 기존 8대 신뢰 기둥 원본은 미변경·미연동. RWA 데이터, 로그인, 결제, AI 기사 초안 생성, 다국어, 독립 도메인 등은 후속 개발 범위.
+- 워크플로는 스냅샷을 배포 아티팩트에 포함하며 저장소에 자동 커밋하지 않습니다. 직전 배포의 스냅샷을 영구 보관하는 기능은 아직 없습니다. 실패한 데이터는 표시하지 않습니다.
+- GitHub Pages 공개 연구용으로 시작하되 상업 서비스는 별도 상업 호스팅 검토.
+
+## 참고
+https://api-docs.defillama.com/ · https://www.bis.org/rss · https://www.sec.gov/files/about/secrss.shtml · https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+## V0.2 전문 터미널
+- terminal.html: BTC/ETH 가격, DeFi TVL, USD 연동 스테이블코인 공급량, 체인별 TVL, 30/90/120일 차트, 5분 간격 브라우저 갱신, 항목별 오류 및 출처 시각 표시. 실제 API 및 이용조건은 배포 환경에서 확인 필요.
+- 임시 신뢰평가: 8개 검토 항목별 근거 HTTPS URL, 점수, 메모를 수동 입력. 근거 및 메모가 있는 항목만 단순평균; 평가 커버리지 별도 표시. 로컬 브라우저 저장/JSON 내보내기. 기존 공식 8대 신뢰 기둥 기준은 미연동.
+- 공개 저장소에는 승인된 공개 자료만 반영; 내부 평가 파일이나 API 키는 업로드 금지. 모닝 리서치는 별도 ChatGPT 작업으로 전달되며 자동으로 게시되지 않습니다.
