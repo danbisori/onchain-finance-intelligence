@@ -46,3 +46,9 @@ https://api-docs.defillama.com/ · https://www.bis.org/rss · https://www.sec.go
 - trust.html: 김주상 교수 제공 8개 기둥 32문항, 각 0/2/3/5점, 160점 원점수, 100점 환산, 85/70/55 경계. 하드 폴 5개 중 근거 확인된 조건이 있으면 최종 4티어(원점수/환산 보존). 미확인 0점; 미조사와 구분. 양수 점수는 근거+HTTPS URL 필요, 미확인 하드 폴은 잠정 판정. 기준에 명시되지 않은 1/4점은 미사용.
 - 검토자가 실제 출처를 확인 후 승인. JSON 가져오기/내보내기, 로컬 저장·비교, Markdown 및 브라우저 PDF. 정적 사이트 자체는 웹 검색하지 않음. ChatGPT 검색 요청 복사 또는 선택적 수동 GitHub Actions workflow (OFI_TRUST_ENABLED=true, OFI_AI_MODEL, OPENAI_API_KEY). API 유료·기본 비활성, 공개 프로젝트만 조사. 미승인 결과는 artifact로만 제공하며 자동 발행 금지. 검색 출처 정확성은 별도 원문 검토 필요.
 - 기존 100점 가중 모형은 trust-legacy.html에 보존하며 이전 로컬 저장 키 유지. 서로 다른 척도 간 비교 금지. 원형 David Horsager, Trust Edge. 사용자 제공 척도 초안의 검증되지 않은 투자 성과 예측을 주장하지 않음.
+
+
+## V1.0 research edition
+- intelligence.html integrates CTM (unchanged), FII (5×4 equal-weight questions), FTI (8×4 questions, weights 15/20/15/15/10/10/10/5), OCI. FII/FTI are draft rubrics; separate scores, evidence-gated manual assessment, no auto recommendation. FTI 6 severe risks override normal category; incomplete review = hold. Local browser storage only; no private data.
+- OCI collects read-only BSC data from BNB Chain and PublicNode at the same lagged block daily on the existing Pages workflow (07:17 KST target; scheduling can delay). Distinguishes single, matched, conflict, unavailable; individual probes not full ABI validation. History attempts to carry public prior JSON (120 attempts); no guaranteed archival continuity. No wallet or paid API. No claim of beneficial ownership or full event audit. Failure explicitly shown, prior observation labeled.
+- FII/FTI comparison reports are prepared separately and must not auto-publish unapproved research.

@@ -27,7 +27,7 @@ def png(path,seed):
 articles=json.loads((root/'data/articles.json').read_text(encoding='utf-8'))
 (root/'research').mkdir(exist_ok=True)
 (root/'media').mkdir(exist_ok=True)
-pages=['','archive.html','terminal.html','flows.html','regulation.html','trust.html','ai-desk.html']
+pages=['','archive.html','terminal.html','flows.html','regulation.html','trust.html','ai-desk.html','intelligence.html','assessment.html','onchain.html']
 for item in articles.get('items',[]):
     if item.get('status')!='approved' or not safe_url(item.get('url')):continue
     title=item.get('title','');summary=item.get('summary','');body=item.get('body','');date=item.get('date','')

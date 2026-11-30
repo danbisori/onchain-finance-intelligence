@@ -26,10 +26,14 @@ jobs:
       - run: python scripts/collect.py
         env:
           DEFILLAMA_API_KEY: ${{ secrets.DEFILLAMA_API_KEY }}
+      - name: Collect WFI read-only observation
+        run: |
+          python -m pip install pycryptodome==3.23.0
+          python scripts/collect_oci.py
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public/data
-          cp index.html terminal.html archive.html flows.html editor.html regulation.html trust.html trust-legacy.html ai-desk.html public/
+          cp index.html terminal.html archive.html flows.html editor.html regulation.html trust.html trust-legacy.html ai-desk.html intelligence.html assessment.html onchain.html public/
           cp data/*.json public/data/
       - run: python scripts/build_public.py
       - uses: actions/upload-pages-artifact@v3

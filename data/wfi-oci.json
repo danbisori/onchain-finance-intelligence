@@ -1,0 +1,12 @@
+{
+  "schema": "OFI-OCI-v0.1",
+  "chainId": 56,
+  "token": "0x90c48855bb69f9d2c261efd0d8c7f35990f2dd6f",
+  "distributor": "0x904ad7c1d9a9c22eb6028fbc888eb25cc0e9fcf2",
+  "latestAttempt": {
+    "status": "not_run",
+    "message": "아직 실제 조회 미실행"
+  },
+  "latestObservation": null,
+  "history": []
+}
