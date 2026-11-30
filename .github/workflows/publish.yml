@@ -24,10 +24,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/collect.py
+        env:
+          DEFILLAMA_API_KEY: ${{ secrets.DEFILLAMA_API_KEY }}
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public/data
-          cp index.html terminal.html public/
+          cp index.html terminal.html archive.html flows.html editor.html public/
           cp data/*.json public/data/
       - uses: actions/upload-pages-artifact@v3
         with:

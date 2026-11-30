@@ -26,3 +26,10 @@ https://api-docs.defillama.com/ · https://www.bis.org/rss · https://www.sec.go
 - terminal.html: BTC/ETH 가격, DeFi TVL, USD 연동 스테이블코인 공급량, 체인별 TVL, 30/90/120일 차트, 5분 간격 브라우저 갱신, 항목별 오류 및 출처 시각 표시. 실제 API 및 이용조건은 배포 환경에서 확인 필요.
 - 임시 신뢰평가: 8개 검토 항목별 근거 HTTPS URL, 점수, 메모를 수동 입력. 근거 및 메모가 있는 항목만 단순평균; 평가 커버리지 별도 표시. 로컬 브라우저 저장/JSON 내보내기. 기존 공식 8대 신뢰 기둥 기준은 미연동.
 - 공개 저장소에는 승인된 공개 자료만 반영; 내부 평가 파일이나 API 키는 업로드 금지. 모닝 리서치는 별도 ChatGPT 작업으로 전달되며 자동으로 게시되지 않습니다.
+
+
+## V0.4
+- archive.html: 승인 기사 전용 날짜·카테고리·키워드 검색, 정렬, JSON 내보내기.
+- flows.html: USD 페그 공급량 1/7/30일 변화(정확한 관측일이 있을 때만), 공급량 추세, 토큰·체인 분포. 공급 변화는 실제 순자금 이동을 의미하지 않음.
+- RWA: 선택적 DefiLlama API plan. 별도 이용권 및 공개 재배포 조건 확인 후 Settings > Secrets and variables > Actions 에 DEFILLAMA_API_KEY 저장. 키를 소스/브라우저에 넣지 않음. 미연동 또는 실패는 미확인 표시. 유료 구독은 자동 생성하지 않음.
+- editor.html: 공개 로컬 원고 작성 도구. 실제 게시 권한은 GitHub 인증으로 통제. 승인 JSON 생성 후 GitHub 편집 화면에서 최신 변경 확인 및 최종 커밋. 내부 원고·개인정보·키를 공개 저장소에 올리지 않음. AI 자동 발행은 미구현.
