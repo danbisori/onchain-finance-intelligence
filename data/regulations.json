@@ -1,0 +1,127 @@
+{
+  "reviewedAt": "2026-11-30",
+  "items": [
+    {
+      "region": "미국",
+      "authority": "SEC · CFTC · 연방 은행감독기관",
+      "name": "GENIUS Act",
+      "date": "2025-07-18",
+      "state": "법률 제정",
+      "scope": "결제용 스테이블코인",
+      "summary": "결제용 스테이블코인 발행에 관한 연방 법률. 법률 제정일과 개별 조항의 효력 발생일 및 시행규칙은 구분해야 한다.",
+      "check": "발행자 자격, 준비자산, 상환, 발효 및 후속 규칙",
+      "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm"
+    },
+    {
+      "region": "미국",
+      "authority": "SEC · CFTC",
+      "name": "Crypto Assets 연방 증권법 적용 해석",
+      "date": "2026-03-17",
+      "state": "기관 해석",
+      "scope": "디지털자산 분류·거래",
+      "summary": "SEC가 특정 암호자산과 관련 거래의 증권법 적용을 해석하고 CFTC가 이에 합류했다. 개별 상품의 법적 분류는 사실관계에 따라 검토해야 한다.",
+      "check": "자산 분류, 거래 구조, 적용 법률 및 기관 권한",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-30-sec-clarifies-application-federal-securities-laws-crypto-assets"
+    },
+    {
+      "region": "미국",
+      "authority": "SEC",
+      "name": "Regulation Crypto Assets",
+      "date": "2026-08-18",
+      "state": "규칙 제안",
+      "scope": "특정 투자계약 관련 발행",
+      "summary": "특정 암호자산 투자계약의 맞춤형 발행 규율을 제안했다. 최종 규칙이나 법률 제정으로 보지 않는다.",
+      "check": "최종 규칙 여부 및 적용 범위",
+      "url": "https://www.sec.gov/rules-regulations/2026/08/s7-2026-27"
+    },
+    {
+      "region": "유럽연합",
+      "authority": "ESMA · EBA · 회원국 감독기관",
+      "name": "MiCA (EU 2023/1114)",
+      "date": "2023-05-31",
+      "state": "법률 적용",
+      "scope": "암호자산 발행·서비스",
+      "summary": "자산준거토큰·전자화폐토큰 및 암호자산서비스 규율을 마련했다. 일반 적용은 2024-12-30, 해당 스테이블코인 관련 규정은 2024-06-30부터 적용. 기존 사업자의 경과조치에는 회원국별 차이가 있다.",
+      "check": "토큰 종류, CASP 인가, 회원국 및 경과조치",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1114/oj/eng"
+    },
+    {
+      "region": "한국",
+      "authority": "금융위원회 · 금융정보분석원",
+      "name": "디지털자산업의 혁신과 이용자 보호에 관한 법률 제정안",
+      "date": "2026-11-24",
+      "state": "입법 추진",
+      "scope": "디지털자산업·이용자 보호",
+      "summary": "금융위원회가 가상자산위원회에서 제정안 입법 추진을 논의했다. 현재 시행 중인 가상자산 이용자 보호 법률과 신규 제정안을 구분해야 한다.",
+      "check": "국회 입법 단계, 시행일, 업무별 인가·신고, 국내 영업",
+      "url": "https://www.fsc.go.kr/no010101/88199"
+    },
+    {
+      "region": "싱가포르",
+      "authority": "MAS",
+      "name": "Payment Services Act 2019",
+      "date": "2024-04-04",
+      "state": "법률 적용",
+      "scope": "지급서비스·디지털 결제 토큰",
+      "summary": "지급서비스법의 규제 활동 범위가 확대된 시행일. 서비스 유형별 허가 범위와 예외를 검토해야 한다.",
+      "check": "DPT 서비스 유형, 허가, AML/CFT",
+      "url": "https://www.mas.gov.sg/regulation/acts/payment-services-act"
+    },
+    {
+      "region": "싱가포르",
+      "authority": "MAS",
+      "name": "스테이블코인 규제 시행을 위한 법률 개정안",
+      "date": "2026-09-01",
+      "state": "협의·개정 제안",
+      "scope": "단일통화 스테이블코인",
+      "summary": "MAS가 2023년 발표한 규제체계를 시행하기 위한 지급서비스법 개정안을 협의했다. 최종 법률 시행 여부는 별도 확인한다.",
+      "check": "발행자 허가, 준비자산, 상환, 해외 발행 인정 및 최종 시행",
+      "url": "https://www.mas.gov.sg/news/media-releases/2026/mas-consults-on-legislative-amendments-to-implement-stablecoin-regulatory-framework"
+    },
+    {
+      "region": "홍콩",
+      "authority": "HKMA",
+      "name": "Stablecoins Ordinance (Cap. 656)",
+      "date": "2025-08-01",
+      "state": "법률 적용",
+      "scope": "법정통화 참조 스테이블코인 발행",
+      "summary": "법정통화 참조 스테이블코인 발행의 인허가 제도가 시행됐다. 허가된 발행자는 HKMA 공식 등록부에서 확인한다.",
+      "check": "발행자 등록부, 발행 범위, 상환 및 준비자산",
+      "url": "https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/stablecoin-issuers/",
+      "extra": "https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-licensed-stablecoin-issuers/"
+    },
+    {
+      "region": "홍콩",
+      "authority": "SFC",
+      "name": "VATP 및 관련 스테이블코인 서비스 지침",
+      "date": "2026-05-27",
+      "state": "기관 지침",
+      "scope": "가상자산 거래 플랫폼 및 허가 법인",
+      "summary": "SFC가 허가받은 플랫폼과 법인의 관련 스테이블코인 서비스 기준을 명시했다. 스테이블코인 발행 허가와 거래 플랫폼 허가는 별도다.",
+      "check": "VATP 허가 범위, 관련 스테이블코인 및 중개업 규정",
+      "url": "https://apps.sfc.hk/edistributionWeb/api/circular/list-content/circular/doc?lang=EN&refNo=26EC26"
+    },
+    {
+      "region": "UAE",
+      "authority": "VARA (두바이, DIFC 제외)",
+      "name": "Virtual Assets and Related Activities Regulations",
+      "date": "2025-06-19",
+      "state": "규정 적용",
+      "scope": "두바이 가상자산 활동",
+      "summary": "두바이 본토 및 자유구역의 가상자산 활동을 규율하되 DIFC는 별도 관할이다. UAE 전역의 포괄 허가로 해석하지 않는다.",
+      "check": "지역 관할, 업무 유형, VARA 허가 및 발행 규칙",
+      "url": "https://rulebooks.vara.ae/rulebook/virtual-assets-and-related-activities-regulations-2023"
+    },
+    {
+      "region": "UAE",
+      "authority": "ADGM FSRA (아부다비 금융자유구역)",
+      "name": "Consultation Paper No. 8 of 2026",
+      "date": "2026-11-12",
+      "state": "협의·개정 제안",
+      "scope": "가상자산 금융규제 편입 제안",
+      "summary": "ADGM의 금융서비스 규제 체계에 가상자산을 추가 통합하는 제안. 협의 종료 예정일은 2027-01-15이며 시행 규칙이 아니다.",
+      "check": "ADGM 적용 대상, 최종 규칙, 다른 UAE 감독기관 관할",
+      "url": "https://www.adgm.com/legal-framework/public-consultations/"
+    }
+  ]
+}

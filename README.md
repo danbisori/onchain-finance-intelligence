@@ -33,3 +33,10 @@ https://api-docs.defillama.com/ · https://www.bis.org/rss · https://www.sec.go
 - flows.html: USD 페그 공급량 1/7/30일 변화(정확한 관측일이 있을 때만), 공급량 추세, 토큰·체인 분포. 공급 변화는 실제 순자금 이동을 의미하지 않음.
 - RWA: 선택적 DefiLlama API plan. 별도 이용권 및 공개 재배포 조건 확인 후 Settings > Secrets and variables > Actions 에 DEFILLAMA_API_KEY 저장. 키를 소스/브라우저에 넣지 않음. 미연동 또는 실패는 미확인 표시. 유료 구독은 자동 생성하지 않음.
 - editor.html: 공개 로컬 원고 작성 도구. 실제 게시 권한은 GitHub 인증으로 통제. 승인 JSON 생성 후 GitHub 편집 화면에서 최신 변경 확인 및 최종 커밋. 내부 원고·개인정보·키를 공개 저장소에 올리지 않음. AI 자동 발행은 미구현.
+
+
+## V0.5–0.8
+- regulation.html: 6개 관할 공식 규제 문서 비교, 날짜·상태·업무 범위·검색·JSON. 기준일 2026-11-30의 선별 자료; 최종 법률 적합성 판정이나 자동 법률 모니터링 아님.
+- trust.html: KDARI 2026-11-02 표준 보고서의 8기둥·가중치·0~3 척도·Tier 구간·확인된 Red Flag 우선 적용. 프로젝트별 로컬 저장, 비교, JSON, 텍스트 보고서 및 인쇄/PDF. 기존 210점 Tyler 원전과 별개. 로그인/서버 저장 없음.
+- ai-desk.html: 공식 RSS 자료 선택 및 검증 프롬프트 복사. ai-drafts.yml은 명시적 opt-in (Variables OFI_AI_ENABLED=true, OFI_AI_MODEL, Secret OPENAI_API_KEY) 필요. 비용 발생 가능, 기본 비활성. 공개 자료만 처리, RSS 전문 아님, 미승인 초안은 홈페이지 게시하지 않음. 공개 저장소 Actions 결과물에 기밀정보 금지.
+- scripts/build_public.py: 편집 승인 기사별 독립 HTML, canonical, Article JSON-LD, OG PNG 추상 일러스트, sitemap.xml 생성. 검색엔진 등록·순위 보장 아님. Google Search Console/Naver Search Advisor는 별도 소유권 확인 필요. 프로젝트 하위 경로는 도메인 루트 robots.txt를 제어하지 않음.

@@ -1,4 +1,4 @@
-import json, datetime, urllib.request, urllib.parse, xml.etree.ElementTree as ET, pathlib, re, os
+import json, datetime, urllib.request, urllib.parse, xml.etree.ElementTree as ET, pathlib, re, os, html
 ROOT=pathlib.Path(__file__).resolve().parents[1]/'data'
 MARKETS={'prices':'https://coins.llama.fi/prices/current/coingecko:bitcoin,coingecko:ethereum','tvl':'https://api.llama.fi/v2/historicalChainTvl','chains':'https://api.llama.fi/v2/chains','stable':'https://stablecoins.llama.fi/stablecoincharts/all','stableAssets':'https://stablecoins.llama.fi/stablecoins','stableChains':'https://stablecoins.llama.fi/stablecoinchains'}
 FEEDS={'BIS':'https://www.bis.org/doclist/all_pressrels.rss','BIS 연구':'https://www.bis.org/doclist/bis_fsi_publs.rss','ECB':'https://www.ecb.europa.eu/rss/press.html','SEC':'https://www.sec.gov/news/pressreleases.rss'}
@@ -41,7 +41,7 @@ for name,url in FEEDS.items():
                 e=node.find('{*}link');link=e.get('href','') if e is not None else ''
             link=urllib.parse.urljoin(url,link)
             if not title or not link.startswith('https://') or link in seen or not KEYS.search(title+' '+val('description')+' '+val('summary')):continue
-            seen.add(link);items.append({'source':name,'title':title,'url':link,'date':date})
+            seen.add(link);items.append({'source':name,'title':title,'url':link,'date':date,'excerpt':html.unescape(re.sub(r'<[^>]+>',' ',val('description') or val('summary')))[:500]})
     except Exception as e:errors.append(name+': '+type(e).__name__)
 if len(errors)<len(FEEDS):
     save('feeds.json',{'fetchedAt':now,'items':items[:60],'errors':errors})

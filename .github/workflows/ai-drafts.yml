@@ -1,0 +1,29 @@
+name: Optional AI research drafts (not publishing)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 22 * * *'
+permissions:
+  contents: read
+jobs:
+  draft:
+    if: ${{ vars.OFI_AI_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/collect.py
+      - run: python scripts/ai_drafts.py
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OFI_AI_MODEL: ${{ vars.OFI_AI_MODEL }}
+          OFI_AI_ENABLED: ${{ vars.OFI_AI_ENABLED }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('draft_output/*') != '' }}
+        with:
+          name: unapproved-public-source-research-draft
+          path: draft_output/
+          retention-days: 3
