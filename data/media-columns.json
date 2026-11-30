@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-01",
+  "items": [
+    {
+      "outlet": "아이뉴스24",
+      "date": "2026-08-18",
+      "title": "지갑에서 현금이 사라졌다, 돈은 어디로 갔을까",
+      "url": "https://inews24.com/view/1995870",
+      "topic": "디지털 결제와 신뢰의 이동"
+    },
+    {
+      "outlet": "아이뉴스24",
+      "date": "2026-08-28",
+      "title": "달러 패권의 다음 무대는 은행이 아니라 디지털 지갑이다",
+      "url": "https://www.inews24.com/view/1999480",
+      "topic": "달러 스테이블코인과 통화 영향력"
+    },
+    {
+      "outlet": "아이뉴스24",
+      "date": "2026-09-18",
+      "title": "원화 스테이블코인보다 먼저 물어야 할 세 가지",
+      "url": "https://v1.inews24.com/view/2007201",
+      "topic": "단일성·상환·사용처"
+    },
+    {
+      "outlet": "아이뉴스24",
+      "date": "2026-10-02",
+      "title": "삼성·네이버·카카오는 왜 금융의 다음 문을 두드리나",
+      "url": "https://v1.inews24.com/view/2011605",
+      "topic": "생활 플랫폼과 금융 고객 접점"
+    },
+    {
+      "outlet": "아이뉴스24",
+      "date": "2026-11-06",
+      "title": "내가 사지 않았지만 내 AI가 샀다",
+      "url": "https://cache-www.inews24.com/view/2023632",
+      "topic": "AI 결제와 사고 책임"
+    },
+    {
+      "outlet": "아이뉴스24",
+      "date": "2026-11-27",
+      "title": "왜 비자는 스테이블코인을 바라볼까",
+      "url": "https://cache-www.inews24.com/view/2031428",
+      "topic": "AI 경제와 결제망 변화"
+    },
+    {
+      "outlet": "블록체인투데이",
+      "date": "",
+      "title": "스테이블코인은 어떻게 디지털 달러의 유통망이 되었나",
+      "url": "https://blockchaintoday.co.kr/news/articleView.html?idxno=65444",
+      "topic": "디지털 달러와 결제 인프라"
+    },
+    {
+      "outlet": "블록체인투데이",
+      "date": "",
+      "title": "원화 스테이블코인, 한국 금융의 기회인가 또 하나의 토큰인가",
+      "url": "https://blockchaintoday.co.kr/news/articleView.html?idxno=65804",
+      "topic": "발행·환매·사용처"
+    },
+    {
+      "outlet": "블록체인투데이",
+      "date": "",
+      "title": "[김주상 칼럼 6] 바이낸스 해킹이 드러낸 중앙화 보관의 민낯과 다자간 연산(MPC)의 해법",
+      "url": "https://blockchaintoday.co.kr/news/articleView.html?idxno=66650",
+      "topic": "보관 및 권한 분산"
+    },
+    {
+      "outlet": "블록체인투데이",
+      "date": "",
+      "title": "[김주상 칼럼 7] AI 시대, 왜 디오뱅크(Deobank)와 내 지갑이 필요한가",
+      "url": "https://blockchaintoday.co.kr/news/articleView.html?idxno=66980",
+      "topic": "자산 통제권과 AI 권한 위임"
+    }
+  ]
+}

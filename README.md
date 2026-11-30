@@ -52,3 +52,7 @@ https://api-docs.defillama.com/ · https://www.bis.org/rss · https://www.sec.go
 - intelligence.html integrates CTM (unchanged), FII (5×4 equal-weight questions), FTI (8×4 questions, weights 15/20/15/15/10/10/10/5), OCI. FII/FTI are draft rubrics; separate scores, evidence-gated manual assessment, no auto recommendation. FTI 6 severe risks override normal category; incomplete review = hold. Local browser storage only; no private data.
 - OCI collects read-only BSC data from BNB Chain and PublicNode at the same lagged block daily on the existing Pages workflow (07:17 KST target; scheduling can delay). Distinguishes single, matched, conflict, unavailable; individual probes not full ABI validation. History attempts to carry public prior JSON (120 attempts); no guaranteed archival continuity. No wallet or paid API. No claim of beneficial ownership or full event audit. Failure explicitly shown, prior observation labeled.
 - FII/FTI comparison reports are prepared separately and must not auto-publish unapproved research.
+
+
+## 2026-12-01 콘텐츠 정비
+8개 기획 의제를 실제 공식 자료 기반 연구기사로 대체. article diagram은 HTML 접근 가능 도식, 출처는 개별 문서 URL. publications.html은 언론사 게재 원문 링크 10건 및 GFFTR 발간 전 검토본 소개. 원문 PDF 공개 연결은 별도 완료 필요.

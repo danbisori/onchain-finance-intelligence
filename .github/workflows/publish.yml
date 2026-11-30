@@ -35,7 +35,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public/data
-          cp index.html terminal.html archive.html flows.html editor.html regulation.html trust.html trust-legacy.html ai-desk.html intelligence.html assessment.html onchain.html public/
+          cp index.html terminal.html archive.html flows.html editor.html regulation.html trust.html trust-legacy.html ai-desk.html intelligence.html assessment.html onchain.html publications.html public/
           cp data/*.json public/data/
       - run: python scripts/build_public.py
       - uses: actions/upload-pages-artifact@v3
