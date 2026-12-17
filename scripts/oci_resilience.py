@@ -71,9 +71,9 @@ def unpack(raw,digest):
 def artifact():
     token=os.getenv('GH_TOKEN') or os.getenv('GITHUB_TOKEN')
     if not token:raise ValueError('Artifact read credential unavailable')
-    runs=json.loads(fetch(API+'/actions/workflows/publish.yml/runs?status=success&per_page=5',MAX_JSON,token))['workflow_runs']
+    runs=json.loads(fetch(API+'/actions/workflows/publish.yml/runs?status=completed&per_page=8',MAX_JSON,token))['workflow_runs']
     for r in runs:
-        if str(r['id'])==os.getenv('GITHUB_RUN_ID'):continue
+        if str(r['id'])==os.getenv('GITHUB_RUN_ID') or r.get('conclusion') not in ('success','failure'):continue
         try:
             items=json.loads(fetch(API+'/actions/runs/'+str(r['id'])+'/artifacts?per_page=100',MAX_JSON,token))['artifacts']
             expected='github-pages-'+str(r['id'])+'-'+str(r['run_attempt'])
@@ -81,7 +81,7 @@ def artifact():
                 if a.get('expired') or a.get('name')!=expected:continue
                 url=API+'/actions/artifacts/'+str(a['id'])+'/zip'
                 d=unpack(fetch(url,MAX_ARCHIVE,token),a.get('digest'))
-                return d,{'runId':r['id'],'artifactId':a['id'],'digest':a['digest'],'runUrl':r['html_url']}
+                return d,{'runId':r['id'],'artifactId':a['id'],'digest':a['digest'],'runUrl':r['html_url'],'runConclusion':r.get('conclusion')}
         except Exception:continue
     raise ValueError('No verified recent artifact')
 
