@@ -116,7 +116,7 @@ def run():
         d=json.loads(oci.DEST.read_text(encoding='utf-8'))
         a=d['latestAttempt']
         retries.append({k:a.get(k) for k in ('attemptedAt','status','block','providers','alertCount')})
-        if a.get('status')=='matched' or a.get('alertCount',0)>0:break
+        if a.get('status')=='matched' or (a.get('status')!='failed' and a.get('alertCount',0)>0):break
         if n<2:time.sleep(4*(n+1))
     obs=d.get('latestObservation') or {}
     current=a.get('status')=='matched' and a.get('block')==obs.get('block')
