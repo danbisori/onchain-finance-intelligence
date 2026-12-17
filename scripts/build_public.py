@@ -1,4 +1,4 @@
-import pathlib,json,html,hashlib,re,xml.etree.ElementTree as ET,datetime,struct,zlib
+import pathlib,json,html,hashlib,re,xml.etree.ElementTree as ET,datetime,struct,zlib,shutil
 root=pathlib.Path('public')
 base='https://danbisori.github.io/onchain-finance-intelligence/'
 esc=lambda s:html.escape(str(s),quote=True)
@@ -33,7 +33,8 @@ def diagram_html(d):
 articles=json.loads((root/'data/articles.json').read_text(encoding='utf-8'))
 (root/'research').mkdir(exist_ok=True)
 (root/'media').mkdir(exist_ok=True)
-pages=['','archive.html','terminal.html','flows.html','regulation.html','trust.html','ai-desk.html','intelligence.html','assessment.html','onchain.html','publications.html']
+shutil.copyfile(pathlib.Path(__file__).resolve().parents[1]/'ofi-v2.html',root/'ofi-v2.html')
+pages=['','ofi-v2.html','archive.html','terminal.html','flows.html','regulation.html','trust.html','ai-desk.html','intelligence.html','assessment.html','onchain.html','publications.html']
 for item in articles.get('items',[]):
     if item.get('status')!='approved' or not safe_url(item.get('url')):continue
     title=item.get('title','');summary=item.get('summary','');body=item.get('body','');date=item.get('date','')
