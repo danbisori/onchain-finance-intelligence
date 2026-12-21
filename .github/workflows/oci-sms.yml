@@ -1,0 +1,54 @@
+name: WFI OCI SMS
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/oci-sms.yml', 'scripts/wfi_sms.py', 'tests/test_wfi_sms.py']
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'test sends one connection text; monitor checks for new WFI events'
+        type: choice
+        options:
+          - monitor
+          - test
+        default: monitor
+
+concurrency:
+  group: wfi-oci-sms
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_wfi_sms.py -v
+  sms:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'push' && (vars.OCI_SMS_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'test'))
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check WFI SMS notifications
+        env:
+          SMS_MODE: ${{ inputs.mode || 'monitor' }}
+          OCI_SMS_ENABLED: ${{ vars.OCI_SMS_ENABLED }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SOLAPI_API_KEY: ${{ secrets.SOLAPI_API_KEY }}
+          SOLAPI_API_SECRET: ${{ secrets.SOLAPI_API_SECRET }}
+          OCI_SMS_FROM: ${{ secrets.OCI_SMS_FROM }}
+          OCI_SMS_TO: ${{ secrets.OCI_SMS_TO }}
+        run: python3 scripts/wfi_sms.py
