@@ -5,7 +5,7 @@ import collect_oci as oci
 
 MAX_JSON=2_000_000
 MAX_ARCHIVE=80_000_000
-STALE_HOURS=30
+STALE_HOURS=6
 REPO='danbisori/onchain-finance-intelligence'
 API='https://api.github.com/repos/'+REPO
 
@@ -108,7 +108,7 @@ def baseline():
 
 def run():
     p,source,paths=baseline()
-    # Preserve existing alert rules and exact same-block RPC logic.
+    # Preserve existing alert rules and finalized same-block RPC logic.
     oci.readprev=lambda:p
     retries=[]
     for n in range(3):
