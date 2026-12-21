@@ -20,6 +20,7 @@ TRACK = {'fbclid','gclid','mc_cid','mc_eid'}
 
 def clean_url(raw, base=None):
     try:
+        if not isinstance(raw,str) or not raw.strip():return None
         p=up.urlsplit(up.urljoin(base or '', raw.strip()))
         host=(p.hostname or '').lower()
         if p.scheme not in ('https','http') or p.username or p.password or p.port not in (None,80,443):
@@ -135,6 +136,7 @@ def parse_feed(raw,base,name):
         field=next((k for k in ('pubDate','published','date') if val(k)),None)
         raw_date=val(field) if field else ''
         day,stamp=parse_pub(raw_date)
+        if field=='date':stamp=None  # ambiguous Dublin Core date is not publication proof
         desc=plain(val('description') or val('summary'))
         if not title or not url or not KEYS.search(title+' '+desc):
             continue
