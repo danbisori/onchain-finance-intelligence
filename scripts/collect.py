@@ -1,49 +1,129 @@
-import json, datetime, urllib.request, urllib.parse, xml.etree.ElementTree as ET, pathlib, re, os, html
+"""Collect OFI public sources; produce evidence candidates, not approved articles."""
+import datetime as dt
+import json
+import os
+import pathlib
+import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+from research_quality import fetch, parse_feed, verify_item, window_status, market_rows, summarize, feed_state, now_utc, iso, number
+
 ROOT=pathlib.Path(__file__).resolve().parents[1]/'data'
 MARKETS={'prices':'https://coins.llama.fi/prices/current/coingecko:bitcoin,coingecko:ethereum','tvl':'https://api.llama.fi/v2/historicalChainTvl','chains':'https://api.llama.fi/v2/chains','stable':'https://stablecoins.llama.fi/stablecoincharts/all','stableAssets':'https://stablecoins.llama.fi/stablecoins','stableChains':'https://stablecoins.llama.fi/stablecoinchains'}
-FEEDS={'BIS':'https://www.bis.org/doclist/all_pressrels.rss','BIS 연구':'https://www.bis.org/doclist/bis_fsi_publs.rss','ECB':'https://www.ecb.europa.eu/rss/press.html','SEC':'https://www.sec.gov/news/pressreleases.rss'}
-KEYS=re.compile(r'\b(stablecoin|stablecoins|tokeni[sz]\w*|digital asset|crypto\w*|blockchain|distributed ledger|digital euro|digital currenc\w*|payment\w*|settlement|fintech|artificial intelligence|banking innovation)\b',re.I)
-def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'OnchainFinanceResearch/0.1 (public research prototype)'})
-    with urllib.request.urlopen(req,timeout=25) as r:return r.read(15_000_000)
+FEEDS={'BIS':'https://www.bis.org/doclist/all_pressrels.rss','BIS 연구':'https://www.bis.org/doclist/bis_fsi_publs.rss','ECB':'https://www.ecb.europa.eu/rss/press.html','SEC':'https://www.sec.gov/news/pressreleases.rss','한국은행 보도자료':'https://www.bok.or.kr/portal/bbs/P0000559/news.rss?menuNo=200690','한국은행 지급결제':'https://www.bok.or.kr/portal/bbs/B0000232/news.rss?menuNo=200706','금융위원회':'https://www.fsc.go.kr/about/fsc_bbs_rss/?fid=0111','FSB 연구':'https://www.fsb.org/wordpress/content_type/publications/feed/'}
+
 def save(name,obj):
-    path=ROOT/name; tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8');tmp.replace(path)
-now=datetime.datetime.now(datetime.timezone.utc).isoformat();market={'fetchedAt':now,'errors':[]}
-for key,url in MARKETS.items():
+    ROOT.mkdir(exist_ok=True)
+    path=ROOT/name;tmp=path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+    tmp.replace(path)
+
+def json_request(entry):
+    name,url=entry
+    raw,a=fetch(url)
+    a.update(source=name,url=url)
+    if raw is None:return name,None,a
     try:
-        value=json.loads(fetch(url));market[key]=value[-120:] if key in ('tvl','stable') and isinstance(value,list) else value
-    except Exception as e:market['errors'].append(key+': '+type(e).__name__)
-# Optional RWA API plan; secret is never included in public output or error logs.
-market['rwaStatus']='not_configured'
-key=os.getenv('DEFILLAMA_API_KEY','').strip()
-if key:
+        value=json.loads(raw)
+        if name in ('tvl','stable','chains','stableChains') and not isinstance(value,list):raise ValueError('shape')
+        if name in ('prices','stableAssets') and not isinstance(value,dict):raise ValueError('shape')
+        if not value:raise ValueError('empty')
+        return name,value,a
+    except (ValueError,TypeError):
+        a.update(status='failed',reason='json_schema')
+        return name,None,a
+
+def rss_request(entry):
+    name,url=entry
+    raw,a=fetch(url)
+    a.update(source=name,url=url)
+    if raw is None:return [],a
     try:
-        raw=json.loads(fetch('https://pro-api.llama.fi/'+urllib.parse.quote(key,safe='')+'/rwa/stats'))
-        if not isinstance(raw,dict) or not isinstance(raw.get('totalOnChainMcap'),(int,float)):raise ValueError('schema')
-        allowed=('totalOnChainMcap','totalActiveMcap','totalDefiActiveTvl','assetCount')
-        market['rwa']={k:raw[k] for k in allowed if k in raw}
-        market['rwa']['byCategory']={str(k):{'base':{'onChainMcap':v.get('base',{}).get('onChainMcap')}} for k,v in raw.get('byCategory',{}).items() if isinstance(v,dict) and isinstance(v.get('base'),dict)}
-        market['rwaStatus']='received'
-    except Exception:
-        market['rwaStatus']='failed'
-        market['errors'].append('rwa: unavailable')
-if len([k for k in MARKETS if k in market])>0:save('market.json',market)
-else:print('All market feeds failed; retaining existing snapshot')
-items=[];errors=[];seen=set()
-for name,url in FEEDS.items():
-    try:
-        root=ET.fromstring(fetch(url))
-        for node in root.findall('.//item')+root.findall('.//{*}entry'):
-            def val(k):
-                e=node.find('{*}'+k);return (e.text or '').strip() if e is not None else ''
-            title=val('title');link=val('link');date=val('pubDate') or val('published') or val('updated') or val('date')
-            if not link:
-                e=node.find('{*}link');link=e.get('href','') if e is not None else ''
-            link=urllib.parse.urljoin(url,link)
-            if not title or not link.startswith('https://') or link in seen or not KEYS.search(title+' '+val('description')+' '+val('summary')):continue
-            seen.add(link);items.append({'source':name,'title':title,'url':link,'date':date,'excerpt':html.unescape(re.sub(r'<[^>]+>',' ',val('description') or val('summary')))[:500]})
-    except Exception as e:errors.append(name+': '+type(e).__name__)
-if len(errors)<len(FEEDS):
-    save('feeds.json',{'fetchedAt':now,'items':items[:60],'errors':errors})
-else:print('All RSS feeds failed; retaining existing snapshot')
-print('Market errors:',market['errors'],'RSS errors:',errors,'items:',len(items))
+        items,count=parse_feed(raw,url,name)
+        a.update(entries=count,relevantEntries=len(items))
+        return items,a
+    except Exception as e:
+        a.update(status='failed',reason='feed_parse_'+type(e).__name__)
+        return [],a
+
+def collect():
+    start=now_utc()
+    market={'fetchedAt':iso(start),'errors':[]}
+    status={'schemaVersion':2,'startedAt':iso(start),'windowStart':iso(start-dt.timedelta(hours=24)),'windowEnd':iso(start),'market':{},'feedSources':[]}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for key,value,a in pool.map(json_request,MARKETS.items()):
+            status['market'][key]={'request':a}
+            if value is None:
+                market['errors'].append(key+': '+a.get('reason','failed'))
+                continue
+            if key in ('stable','tvl'):
+                metric='stableUsdTokens' if key=='stable' else 'defiTvlUsd'
+                rows,quality=market_rows(value,metric,MARKETS[key],start)
+                summary=summarize(rows,start)
+                status['market'][key].update(summary=summary,quality=quality)
+                # Exclude a conflicting or provisional latest date from a verified daily comparison.
+                if quality['conflictingDates'] and rows and quality['conflictingDates'][-1]>=rows[-1]['date']:
+                    status['market'][key]['summary'].update(status='conflict',changePct=None)
+                market[key]=[{'date':int(dt.datetime.fromisoformat(r['observedAt'].replace('Z','+00:00')).timestamp()),**({'tvl':r['value']} if key=='tvl' else {'totalCirculating':{'peggedUSD':r['value']}})} for r in rows]
+                if status['market'][key]['summary']['status']!='received':
+                    market['errors'].append(key+': '+status['market'][key]['summary']['status'])
+            else:
+                market[key]=value
+    # Keep the existing optional RWA provider integration; collection time is NOT an observation timestamp.
+    market['rwaStatus']='not_configured'
+    key=os.getenv('DEFILLAMA_API_KEY','').strip()
+    status['market']['rwa']={'summary':{'status':'not_configured','latest':None,'changePct':None}}
+    if key:
+        raw,a=fetch('https://pro-api.llama.fi/'+urllib.parse.quote(key,safe='')+'/rwa/stats',api_key=key)
+        status['market']['rwa']['request']=a
+        try:
+            v=json.loads(raw)
+            if not isinstance(v,dict) or number(v.get('totalOnChainMcap')) is None:raise ValueError('schema')
+            allowed=('totalOnChainMcap','totalActiveMcap','totalDefiActiveTvl','assetCount')
+            market['rwa']={k:number(v[k]) for k in allowed if k in v and number(v[k]) is not None}
+            by=v.get('byCategory',{})
+            market['rwa']['byCategory']={str(k):{'base':{'onChainMcap':number(x['base'].get('onChainMcap'))}} for k,x in by.items() if isinstance(x,dict) and isinstance(x.get('base'),dict)} if isinstance(by,dict) else {}
+            market['rwaStatus']='received'
+            status['market']['rwa']['summary']['status']='timestamp_unverified'
+        except (ValueError,TypeError,AttributeError):
+            market['rwaStatus']='failed'
+            status['market']['rwa']['summary']['status']='failed'
+            market['errors'].append('rwa: unavailable')
+    # Never treat a prior successful fetch as a new one. Status is written even on complete failure.
+    market['fetchedAt']=iso(now_utc())
+    save('market.json',market)
+    items=[]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for found,a in pool.map(rss_request,FEEDS.items()):
+            items.extend(found);status['feedSources'].append(a)
+    items.sort(key=lambda x:(x.get('publishedAt') or x.get('publicationDay') or '',x['url']),reverse=True)
+    distinct={}
+    for x in items:
+        distinct.setdefault(x['url'],x)
+    items=list(distinct.values())
+    for x in items:x['windowStatus']=window_status(x,start-dt.timedelta(hours=24),start)
+    # Check recent and undated items before old ones; bounded number of requests.
+    candidates=sorted(items,key=lambda x:({'recent':3,'unknown':2,'future':1,'older':0}[x['windowStatus']],x['date']),reverse=True)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        checked=list(pool.map(verify_item,candidates[:24]))
+    by_url={x['url']:x for x in checked}
+    items=[by_url.get(x['url'],x) for x in items]
+    for x in items:x['windowStatus']=window_status(x,start-dt.timedelta(hours=24),start)
+    # Deduplicate by canonical document only after successful original-title comparison.
+    unique={}
+    for x in sorted(items,key=lambda x:x['date'],reverse=True):
+        ident=x.get('canonicalUrl') if x['linkStatus']=='title_matched' else x['url']
+        unique.setdefault(ident,x)
+    items=list(unique.values())
+    status['news']=feed_state(status['feedSources'],items)
+    status['news']['checkedLinks']=len(checked)
+    status['candidates']=sorted(items,key=lambda x:({'recent':3,'unknown':2,'future':1,'older':0}[x['windowStatus']],x['date']),reverse=True)[:60]
+    status['finishedAt']=iso(now_utc())
+    errors=[a['source']+': '+a.get('reason','failed') for a in status['feedSources'] if a['status']!='ok']
+    # Homepage keeps its existing schema; only matched direct pages, no unverified home-page links.
+    public_items=[x for x in items if x['linkStatus']=='title_matched' and x.get('publicationCheck')!='conflict' and x['windowStatus']!='future']
+    save('feeds.json',{'fetchedAt':status['finishedAt'],'items':public_items[:60],'errors':errors,'coverage':status['news']})
+    save('research-status.json',status)
+    print('Research quality:',status['news'],'market errors:',market['errors'])
+
+if __name__=='__main__':
+    collect()
