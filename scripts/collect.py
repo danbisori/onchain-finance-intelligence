@@ -9,7 +9,7 @@ from research_quality import fetch, parse_feed, verify_item, window_status, mark
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]/'data'
 MARKETS={'prices':'https://coins.llama.fi/prices/current/coingecko:bitcoin,coingecko:ethereum','tvl':'https://api.llama.fi/v2/historicalChainTvl','chains':'https://api.llama.fi/v2/chains','stable':'https://stablecoins.llama.fi/stablecoincharts/all','stableAssets':'https://stablecoins.llama.fi/stablecoins','stableChains':'https://stablecoins.llama.fi/stablecoinchains'}
-FEEDS={'BIS':'https://www.bis.org/doclist/all_pressrels.rss','BIS 연구':'https://www.bis.org/doclist/bis_fsi_publs.rss','ECB':'https://www.ecb.europa.eu/rss/press.html','SEC':'https://www.sec.gov/news/pressreleases.rss','한국은행 보도자료':'https://www.bok.or.kr/portal/bbs/P0000559/news.rss?menuNo=200690','한국은행 지급결제':'https://www.bok.or.kr/portal/bbs/B0000232/news.rss?menuNo=200706','금융위원회':'https://www.fsc.go.kr/about/fsc_bbs_rss/?fid=0111','FSB 연구':'https://www.fsb.org/wordpress/content_type/publications/feed/'}
+FEEDS={'BIS':'https://www.bis.org/doclist/all_pressrels.rss','BIS 연구':'https://www.bis.org/doclist/bis_fsi_publs.rss','ECB':'https://www.ecb.europa.eu/rss/press.html','SEC':'https://www.sec.gov/news/pressreleases.rss','한국은행 보도자료':'https://www.bok.or.kr/portal/bbs/B0000552/news.rss?menuNo=200690','한국은행 지급결제':'https://www.bok.or.kr/portal/bbs/B0000232/news.rss?menuNo=200706','금융위원회':'https://www.fsc.go.kr/about/fsc_bbs_rss/?fid=0111','FSB 연구':'https://www.fsb.org/wordpress/content_type/publications/feed/'}
 
 def save(name,obj):
     ROOT.mkdir(exist_ok=True)
