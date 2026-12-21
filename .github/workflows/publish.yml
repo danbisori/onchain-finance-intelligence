@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Test research data quality
+        run: python scripts/test_research_quality.py
       - run: python scripts/collect.py
         env:
           DEFILLAMA_API_KEY: ${{ secrets.DEFILLAMA_API_KEY }}
@@ -44,7 +46,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public/data
-          cp index.html terminal.html archive.html flows.html editor.html regulation.html trust.html trust-legacy.html ai-desk.html intelligence.html assessment.html onchain.html publications.html oci-status.html public/
+          cp index.html ofi-v2.html terminal.html archive.html flows.html editor.html regulation.html trust.html trust-legacy.html ai-desk.html intelligence.html assessment.html onchain.html publications.html oci-status.html public/
           cp data/*.json public/data/
       - run: python scripts/build_public.py
       - uses: actions/upload-pages-artifact@v3
