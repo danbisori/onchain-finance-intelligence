@@ -1,0 +1,55 @@
+name: WFI OCI Call
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/oci-call.yml', 'scripts/wfi_call.py', 'tests/test_wfi_call.py']
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'test places one connection test call; monitor checks for new WFI events'
+        type: choice
+        options:
+          - monitor
+          - test
+        default: monitor
+
+concurrency:
+  group: wfi-oci-call
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_wfi_call.py -v
+  call:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'push' && (vars.OCI_CALL_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'test'))
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check WFI call notifications
+        env:
+          CALL_MODE: ${{ inputs.mode || 'monitor' }}
+          OCI_CALL_ENABLED: ${{ vars.OCI_CALL_ENABLED }}
+          GITHUB_TOKEN: ${{ github.token }}
+          KATCLOUD_API_KEY: ${{ secrets.KATCLOUD_API_KEY }}
+          KATCLOUD_GROUP_ID: ${{ secrets.KATCLOUD_GROUP_ID }}
+          KATCLOUD_OUTBOUND_AGENT_ID: ${{ secrets.KATCLOUD_OUTBOUND_AGENT_ID }}
+          KATCLOUD_CHANNEL_ID: ${{ secrets.KATCLOUD_CHANNEL_ID }}
+          OCI_CALL_TO: ${{ secrets.OCI_CALL_TO }}
+        run: python3 scripts/wfi_call.py
