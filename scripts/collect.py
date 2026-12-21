@@ -17,13 +17,16 @@ def save(name,obj):
     tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
     tmp.replace(path)
 
+def reject_constant(value):
+    raise ValueError('non_finite_json')
+
 def json_request(entry):
     name,url=entry
     raw,a=fetch(url)
     a.update(source=name,url=url)
     if raw is None:return name,None,a
     try:
-        value=json.loads(raw)
+        value=json.loads(raw,parse_constant=reject_constant)
         if name in ('tvl','stable','chains','stableChains') and not isinstance(value,list):raise ValueError('shape')
         if name in ('prices','stableAssets') and not isinstance(value,dict):raise ValueError('shape')
         if not value:raise ValueError('empty')
@@ -76,7 +79,7 @@ def collect():
         raw,a=fetch('https://pro-api.llama.fi/'+urllib.parse.quote(key,safe='')+'/rwa/stats',api_key=key)
         status['market']['rwa']['request']=a
         try:
-            v=json.loads(raw)
+            v=json.loads(raw,parse_constant=reject_constant)
             if not isinstance(v,dict) or number(v.get('totalOnChainMcap')) is None:raise ValueError('schema')
             allowed=('totalOnChainMcap','totalActiveMcap','totalDefiActiveTvl','assetCount')
             market['rwa']={k:number(v[k]) for k in allowed if k in v and number(v[k]) is not None}
@@ -122,6 +125,11 @@ def collect():
     # Homepage keeps its existing schema; only matched direct pages, no unverified home-page links.
     public_items=[x for x in items if x['linkStatus']=='title_matched' and x.get('publicationCheck')!='conflict' and x['windowStatus']!='future']
     save('feeds.json',{'fetchedAt':status['finishedAt'],'items':public_items[:60],'errors':errors,'coverage':status['news']})
+    # Compact machine-readable outputs for the morning research task; no giant raw series parsing.
+    compact_market={'schemaVersion':1,'generatedAt':status['finishedAt'],'metrics':{k:status['market'].get(k,{}).get('summary',{'status':'unavailable','latest':None,'previous':None,'changePct':None}) for k in ('stable','tvl','rwa')},'note':'Provider original UTC points on completed UTC dates. Not independent block-level verification. Never use stale/conflicting values as new data.'}
+    compact_news={'schemaVersion':1,'generatedAt':status['finishedAt'],'windowStart':status['windowStart'],'windowEnd':status['windowEnd'],'coverage':status['news'],'sources':[{'source':a['source'],'status':a['status'],'reason':a.get('reason'),'attempts':len(a['attempts'])} for a in status['feedSources']],'items':[{k:x.get(k) for k in ('source','title','url','date','publishedAt','dateSource','publicationDay','windowStatus','linkStatus','publicationCheck','pagePublishedAt','pageTitle','canonicalUrl')} for x in status['candidates'][:30]],'note':'Candidates only; verify actual source text, event date, novelty and publication window before editorial approval.'}
+    save('market-verified.json',compact_market)
+    save('news-candidates.json',compact_news)
     save('research-status.json',status)
     print('Research quality:',status['news'],'market errors:',market['errors'])
 
