@@ -276,4 +276,4 @@ def feed_state(source_audits,items):
     checked=sum(x.get('windowStatus')=='recent' and x.get('linkStatus')=='title_matched' and x.get('publicationCheck')!='conflict' for x in items)
     state='failed' if not ok else 'partial' if ok<len(source_audits) or unknown or checked<recent else 'recent_candidates' if recent else 'no_recent_candidates'
     return {'status':state,'sourceCount':len(source_audits),'successfulSources':ok,'recentCandidates':recent,'titleMatchedRecent':checked,'unknownOrConflict':unknown,
-            'scope':'configured_official_feeds_only; editorial verification required'}
+            'scope':'configured_official_feeds_and_listings_only; editorial verification required'}
