@@ -7,9 +7,12 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from research_quality import fetch, parse_feed, verify_item, window_status, market_rows, summarize, feed_state, now_utc, iso, number
 
+from ofi_insights import parse_listing, insights
+
 ROOT=pathlib.Path(__file__).resolve().parents[1]/'data'
 MARKETS={'prices':'https://coins.llama.fi/prices/current/coingecko:bitcoin,coingecko:ethereum','tvl':'https://api.llama.fi/v2/historicalChainTvl','chains':'https://api.llama.fi/v2/chains','stable':'https://stablecoins.llama.fi/stablecoincharts/all','stableAssets':'https://stablecoins.llama.fi/stablecoins','stableChains':'https://stablecoins.llama.fi/stablecoinchains'}
-FEEDS={'BIS':'https://www.bis.org/doclist/all_pressrels.rss','BIS 연구':'https://www.bis.org/doclist/bis_fsi_publs.rss','ECB':'https://www.ecb.europa.eu/rss/press.html','SEC':'https://www.sec.gov/news/pressreleases.rss','한국은행 보도자료':'https://www.bok.or.kr/portal/bbs/B0000552/news.rss?menuNo=200690','한국은행 지급결제':'https://www.bok.or.kr/portal/bbs/B0000232/news.rss?menuNo=200706','금융위원회':'https://www.fsc.go.kr/about/fsc_bbs_rss/?fid=0111','FSB 연구':'https://www.fsb.org/wordpress/content_type/publications/feed/'}
+FEEDS={'BIS':'https://www.bis.org/doclist/all_pressrels.rss','BIS 연구':'https://www.bis.org/doclist/bis_fsi_publs.rss','ECB':'https://www.ecb.europa.eu/rss/press.html','SEC':'https://www.sec.gov/news/pressreleases.rss','한국은행 보도자료':'https://www.bok.or.kr/portal/bbs/B0000552/news.rss?menuNo=200690','한국은행 지급결제':'https://www.bok.or.kr/portal/bbs/B0000232/news.rss?menuNo=200706','금융위원회':'https://www.fsc.go.kr/about/fsc_bbs_rss/?fid=0111','FSB 연구':'https://www.fsb.org/wordpress/content_type/publications/feed/','미국 연준':'https://www.federalreserve.gov/feeds/press_all.xml','금융감독원 RSS':'https://www.fss.or.kr/fss/bbs/B0000188/rss.do'}
+LISTINGS={'금융위원회 공식 목록':('https://www.fsc.go.kr/no010101',r'/no010101/\d+'),'IMF 공식 뉴스':('https://www.imf.org/en/News',r'/en/news/articles/\d{4}/\d{2}/\d{2}/[^/]+/?')}
 
 def save(name,obj):
     ROOT.mkdir(exist_ok=True)
@@ -46,6 +49,20 @@ def rss_request(entry):
         return items,a
     except Exception as e:
         a.update(status='failed',reason='feed_parse_'+type(e).__name__)
+        return [],a
+
+def listing_request(entry):
+    name,(url,pattern)=entry
+    raw,a=fetch(url)
+    a.update(source=name,url=url,channel='official_listing')
+    if raw is None:return [],a
+    try:
+        if a.get('contentType') not in ('text/html','application/xhtml+xml'):raise ValueError('not_html')
+        items,count=parse_listing(raw,url,name,pattern)
+        a.update(entries=count,relevantEntries=len(items))
+        return items,a
+    except Exception as e:
+        a.update(status='failed',reason='listing_parse_'+type(e).__name__)
         return [],a
 
 def collect():
@@ -98,6 +115,8 @@ def collect():
     with ThreadPoolExecutor(max_workers=6) as pool:
         for found,a in pool.map(rss_request,FEEDS.items()):
             items.extend(found);status['feedSources'].append(a)
+        for found,a in pool.map(listing_request,LISTINGS.items()):
+            items.extend(found);status['feedSources'].append(a)
     items.sort(key=lambda x:(x.get('publishedAt') or x.get('publicationDay') or '',x['url']),reverse=True)
     distinct={}
     for x in items:
@@ -131,6 +150,7 @@ def collect():
     save('market-verified.json',compact_market)
     save('news-candidates.json',compact_news)
     save('research-status.json',status)
+    save('market-insights.json',insights(market,status,now_utc(),MARKETS))
     print('Research quality:',status['news'],'market errors:',market['errors'])
 
 if __name__=='__main__':

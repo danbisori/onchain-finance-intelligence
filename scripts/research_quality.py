@@ -14,8 +14,8 @@ from html.parser import HTMLParser
 
 UTC = dt.timezone.utc
 LIMIT = 15_000_000
-KEYS = re.compile(r'\b(stablecoins?|tokeni[sz]\w*|tokenis\w*|tokeniz\w*|digital assets?|crypto\w*|blockchain|distributed ledger|digital euro|digital currenc\w*|payments?|settlement|fintech|artificial intelligence|banking innovation|CBDC|DeFi|Web3|RWA)\b|스테이블코인|디지털\s*(?:자산|화폐|금융)|가상\s*자산|토큰|블록체인|분산원장|지급결제|전자금융|핀테크|인공지능', re.I)
-DOMAINS = ('bis.org','ecb.europa.eu','sec.gov','bok.or.kr','fsc.go.kr','fsb.org','federalreserve.gov','llama.fi')
+KEYS = re.compile(r'\b(stablecoins?|tokeni[sz]\w*|tokenis\w*|tokeniz\w*|digital assets?|crypto\w*|blockchain|distributed ledger|digital euro|digital currenc\w*|payments?|settlement|fintech|artificial intelligence|banking innovation|CBDC|DeFi|Web3|RWA)\b|스테이블코인|디지털\s*(?:자산|화폐|금융)|가상\s*자산|토큰|블록체인|분산원장|지급결제|전자금융|핀테크|인공지능|AI\s*에이전트|AI\s*결제|AI\s*agent', re.I)
+DOMAINS = ('bis.org','ecb.europa.eu','sec.gov','bok.or.kr','fsc.go.kr','fsb.org','federalreserve.gov','llama.fi','fss.or.kr','imf.org')
 TRACK = {'fbclid','gclid','mc_cid','mc_eid'}
 
 def clean_url(raw, base=None):

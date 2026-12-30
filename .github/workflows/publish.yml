@@ -29,7 +29,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test research data quality
-        run: python scripts/test_research_quality.py
+        run: |
+          python scripts/test_research_quality.py
+          python scripts/test_ofi_insights.py
       - run: python scripts/collect.py
         env:
           DEFILLAMA_API_KEY: ${{ secrets.DEFILLAMA_API_KEY }}
@@ -46,7 +48,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public/data
-          cp index.html ofi-v2.html terminal.html archive.html flows.html editor.html regulation.html trust.html trust-legacy.html ai-desk.html intelligence.html assessment.html onchain.html publications.html oci-status.html public/
+          cp index.html operations.html ofi-v2.html terminal.html archive.html flows.html editor.html regulation.html trust.html trust-legacy.html ai-desk.html intelligence.html assessment.html onchain.html publications.html oci-status.html public/
           cp data/*.json public/data/
       - run: python scripts/build_public.py
       - name: Validate research JSON in deployment artifact
@@ -59,6 +61,7 @@ jobs:
               ("market-verified.json", 1, "generatedAt"),
               ("news-candidates.json", 1, "generatedAt"),
               ("research-status.json", 2, "finishedAt"),
+              ("market-insights.json", 1, "generatedAt"),
           ):
               raw = (root / name).read_bytes()
               obj = json.loads(raw)
@@ -99,11 +102,12 @@ jobs:
           import hashlib, pathlib, time, urllib.request
           base = "https://danbisori.github.io/onchain-finance-intelligence/data/"
           pending = {name: hashlib.sha256((pathlib.Path("public/data") / name).read_bytes()).hexdigest()
-                     for name in ("market-verified.json", "news-candidates.json", "research-status.json")}
+                     for name in ("market-verified.json", "news-candidates.json", "research-status.json", "market-insights.json")}
+          pending["../operations.html"] = hashlib.sha256(pathlib.Path("public/operations.html").read_bytes()).hexdigest()
           for attempt in range(1, 7):
               for name, expected in list(pending.items()):
                   try:
-                      req = urllib.request.Request(base + name + "?ofi_probe=" + str(time.time_ns()),
+                      req = urllib.request.Request((base + name if not name.startswith("../") else base.replace("data/", "") + name[3:]) + "?ofi_probe=" + str(time.time_ns()),
                                                    headers={"Cache-Control": "no-cache", "User-Agent": "OFI-Pages-Probe/1.0"})
                       with urllib.request.urlopen(req, timeout=10) as response:
                           status = response.status
